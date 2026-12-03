@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1226">
+<title>آزمون مدرسه ابرار</title>
+<style>
+:root{--bg:#0b1226;--s1:#121b3a;--s2:#18244d;--line:#ffffff1f;--tx:#eef1ff;--mut:#9aa6cf;--gold:#f0c060;--gold2:#c9892b;--ac:#6f86ff;--ok:#38d9a0;--bad:#ff6b81}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;color:var(--tx);background:radial-gradient(1200px 600px at 85% -10%,#2b3a8a55,transparent),radial-gradient(900px 500px at 0% 0%,#c9892b22,transparent),var(--bg);user-select:none;-webkit-user-select:none;padding:max(14px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom))}
+.wrap{max-width:620px;margin:auto}
+header{display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;background:linear-gradient(135deg,#1b2a66,#121b3a);border:1px solid var(--line);box-shadow:0 10px 30px #0006;margin-bottom:14px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;inset:auto -40px -60px auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(#f0c06033,transparent 70%)}
+header svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 4px 10px #0008)}
+h1{margin:0;font-size:21px;line-height:1.3;font-weight:800;background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:13px;margin-top:3px}
+.chipx{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:99px;background:#f0c06026;color:var(--gold);font-size:12px;font-weight:700}
+.card{background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px #0004;animation:up .35s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 2px}
+input,textarea{width:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#0a1030;color:#fff;font:inherit;font-size:16px;margin:4px 0;outline:0;transition:.2s;user-select:text;-webkit-user-select:text}
+input:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px #f0c06022}
+button{padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1204;font:inherit;font-weight:800;font-size:15px;cursor:pointer;transition:.15s}
+button:active{transform:scale(.97)}
+button.g{background:#ffffff14;color:var(--tx)}
+button.ok{background:linear-gradient(135deg,#38d9a0,#1fa97a);color:#032}
+.full{width:100%;margin-top:10px}
+.row{display:flex;gap:10px;align-items:center}.row>button{flex:1}
+.tip{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;background:#ff6b8118;color:#ffc2cb;font-size:12.5px;line-height:1.7}
+.err{color:var(--bad);min-height:22px;font-size:14px;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top small{color:var(--mut)}
+.tm{font-weight:800;font-size:18px;padding:6px 14px;border-radius:99px;background:#ffffff14;font-variant-numeric:tabular-nums;direction:ltr}
+.tm.w{background:#f0c06033;color:var(--gold)}.tm.d{background:#ff6b8133;color:var(--bad);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.55}}
+.bar{height:7px;background:#ffffff14;border-radius:9px;overflow:hidden;margin:12px 0 4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gold));border-radius:9px;transition:width .35s}
+.nav{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.chip{flex:none;width:38px;height:38px;padding:0;border-radius:12px;background:#ffffff10;color:var(--mut);font-size:14px;font-weight:700;border:1.5px solid transparent}
+.chip.a{background:#38d9a022;color:var(--ok)}.chip.c{border-color:var(--gold);color:var(--gold);background:#f0c06018}
+.qn{color:var(--gold);font-weight:800;font-size:13px}
+.qt{font-size:18px;line-height:1.95;margin:6px 0 14px;font-weight:600}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:right;background:#ffffff0d;color:var(--tx);margin:9px 0;border:1.5px solid var(--line);font-weight:500;line-height:1.7;padding:14px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-size:13px}
+.opt.s{border-color:var(--gold);background:#f0c06018}.opt.s b{background:var(--gold);color:#1a1204}
+#warn:not([hidden]){display:grid;place-items:center}
+.when{margin-top:12px;padding:10px 12px;border-radius:12px;background:#f0c06014;color:var(--gold);font-size:13.5px;line-height:1.9}
+.code{font-size:12px;direction:ltr;text-align:left;color:var(--mut)}
+a{color:var(--gold)}
+</style></head><body><div class="wrap">
+
+<header>
+ <svg viewBox="0 0 64 64"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#c9892b"/></linearGradient></defs><path d="M32 5 55 13v17c0 15-9 25-23 29C18 55 9 45 9 30V13z" fill="url(#lg)"/><path d="M32 23c-4-3-10-3-14-2v18c4-1 10-1 14 2 4-3 10-3 14-2V21c-4-1-10-1-14 2z" fill="#0b1226"/><path d="M32 23v18" stroke="#f6d27a" stroke-width="2"/><circle cx="32" cy="15" r="2.4" fill="#0b1226"/></svg>
+ <div><h1>آزمون مدرسه ابرار</h1><div class="sub">سامانه آزمون آنلاین</div><span class="chipx" id="subj" hidden></span></div>
+</header>
+
+<div id="v-login" class="card">
+ <b style="font-size:17px">ورود به آزمون</b>
+ <label>نام و نام خانوادگی</label><input id="nm" placeholder="مثلاً علی رضایی" autocomplete="off">
+ <label>کد ملی</label><input id="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10" autocomplete="off">
+ <label>رمز آزمون (معلم اعلام می‌کند)</label><input id="pw" placeholder="رمز آزمون" autocomplete="off">
+ <div class="when" id="when" hidden></div>
+ <div class="err" id="e"></div>
+ <button class="full" onclick="enter()">شروع آزمون</button>
+ <div class="tip">⚠️ <span>در طول آزمون از صفحه خارج نشوید. هر خروج از صفحه، کپی و چسباندن ثبت و به مدیر گزارش می‌شود. پاسخ‌ها خودکار ذخیره می‌شوند.</span></div>
+</div>
+
+<div id="v-exam" hidden>
+ <div class="card">
+  <div class="top"><div><b id="pg"></b><br><small id="an"></small></div><div class="tm" id="tm">--:--</div></div>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="nav" id="nv"></div>
+ </div>
+ <div class="card" id="qa"></div>
+ <div class="row"><button class="g" onclick="show(st.cur-1)">→ قبلی</button><button class="g" onclick="show(st.cur+1)">بعدی ←</button></div>
+ <button class="full ok" onclick="finish(false)">پایان و دریافت کد نتیجه</button>
+</div>
+
+<div id="v-done" class="card" hidden>
+ <div style="font-size:42px">✅</div>
+ <b style="font-size:19px">آزمون شما به پایان رسید</b>
+ <p style="line-height:1.9;color:var(--mut)"><b style="color:var(--gold)">مرحله آخر:</b> آزمون شما وقتی ثبت می‌شود که این کد را برای مدیر بفرستید. روی «ارسال» بزنید و در ایتا، بله یا تلگرام بفرستید.</p>
+ <textarea id="code" rows="4" class="code" readonly></textarea>
+ <div class="row"><button onclick="share()">ارسال کد</button><button class="g" onclick="cp()">کپی کد</button></div>
+</div>
+
+</div>
+<div id="warn" hidden style="position:fixed;inset:0;z-index:50;background:#000c;padding:20px"><div class="card" style="max-width:420px;text-align:center;border-color:var(--bad)"><div style="font-size:46px">⚠️</div><b style="font-size:19px;color:var(--bad)">از صفحه آزمون خارج نشوید!</b><p id="wm" style="line-height:1.9;color:var(--mut)"></p><button class="full" onclick="$('warn').hidden=true">متوجه شدم، ادامه آزمون</button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=s=>s.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const b64=b=>{let s='',u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const view=v=>['login','exam','done'].forEach(x=>$('v-'+x).hidden=x!=v);
+const N=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+let X=null,st=null,tmr=null,last=0,skew=0;
+const now=()=>Date.now()+skew;
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+async function h8(e,n){return b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(e+':'+n))).slice(0,22)}
+const fdt=ms=>new Date(ms).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',weekday:'long',year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function tickW(){
+ if(!X||(!X.start&&!X.end))return;
+ const n=now();let h='';
+ if(X.start)h+='🗓 شروع آزمون: <b>'+fdt(X.start)+'</b><br>';
+ if(X.end)h+='پایان زمان ورود: <b>'+fdt(X.end)+'</b><br>';
+ if(X.start&&n<X.start){const d=Math.floor((X.start-n)/1000),dd=Math.floor(d/86400),hh=Math.floor(d%86400/3600),mm=Math.floor(d%3600/60),ss=d%60;h+='⏳ مانده تا شروع: <b>'+(dd?N(dd)+' روز و ':'')+N(String(hh).padStart(2,'0'))+':'+N(String(mm).padStart(2,'0'))+':'+N(String(ss).padStart(2,'0'))+'</b>'}
+ else if(X.end&&n>X.end)h+='⛔ زمان ورود به آزمون تمام شده است.';
+ else h+='✅ آزمون باز است.';
+ $('when').innerHTML=h;$('when').hidden=false;
+}
+
+fetch('exam.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;const d=Date.parse(r.headers.get('Date'));if(d)skew=d-Date.now();return r.json()}).then(j=>{
+ X=j;setInterval(tickW,1000);tickW();const t=(j.title||'').trim();
+ if(t&&t!=='آزمون آنلاین'&&t!=='آزمون مدرسه ابرار'){$('subj').textContent=t;$('subj').hidden=false}
+ auto();
+}).catch(()=>$('e').textContent='فایل آزمون هنوز بارگذاری نشده است. کمی بعد دوباره امتحان کنید.');
+
+const key=n=>'ex_'+X.eid+'_'+n;
+function persist(){localStorage[key(st.nid)]=JSON.stringify(st);localStorage['last_'+X.eid]=st.nid}
+function auto(){const n=localStorage['last_'+X.eid];if(n){try{st=JSON.parse(localStorage[key(n)]||'null')}catch(e){}if(st)run()}}
+async function dec(pw){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const ak=await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb(X.salt),iterations:100000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(X.iv)},ak,unb(X.data))));
+}
+async function enter(){
+ if(!X){$('e').textContent='فایل آزمون هنوز بارگذاری نشده است.';return}
+ const nid=fa($('nid').value.trim()),nm=$('nm').value.trim();
+ if(!/^\d{10}$/.test(nid)||nm.length<3){$('e').textContent='نام و کد ملی ۱۰ رقمی را درست وارد کنید';return}
+ let old=null;try{old=JSON.parse(localStorage[key(nid)]||'null')}catch(e){}
+ if(old){st=old;return run()}
+ if(X.start&&now()<X.start){$('e').textContent='آزمون هنوز شروع نشده است.';return}
+ if(X.end&&now()>X.end){$('e').textContent='زمان ورود به آزمون تمام شده است.';return}
+ if((X.dn||[]).includes(await h8(X.eid,nid))){$('e').textContent='شما قبلاً در این آزمون شرکت کرده‌اید و امکان ورود دوباره ندارید.';return}
+ $('e').textContent='در حال بررسی...';
+ let qs;try{qs=await dec($('pw').value.trim())}catch(e){$('e').textContent='رمز آزمون اشتباه است';return}
+ if(!confirm('نام: '+nm+'\nکد ملی: '+nid+'\n\nاطلاعات درست است؟ بعد از ورود دیگر قابل تغییر نیست.')){$('e').textContent='';return}
+ const perm={};
+ if(X.shf){qs=shuf(qs);qs.forEach(q=>{if(q.kind=='mc')perm[q.id]=shuf(q.opts.map((_,i)=>i))})}
+ st={nid,name:nm,qs,perm,ans:{},cur:0,start:now(),log:[],viol:0,done:false,code:''};
+ persist();run();
+}
+function run(){
+ if(st.done)return doneV();
+ view('exam');show(st.cur);clearInterval(tmr);tmr=setInterval(tick,1000);tick();
+}
+const left=()=>Math.floor(X.minutes*60-(now()-st.start)/1000);
+function tick(){
+ const l=left(),m=Math.max(0,l);
+ $('tm').textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+ $('tm').className='tm'+(l<=60?' d':l<=300?' w':'');
+ if(l<=0&&!st.done)finish(true);
+}
+const has=q=>{const v=st.ans[q.id];return v!==undefined&&v!==''};
+function show(i){
+ st.cur=Math.max(0,Math.min(i,st.qs.length-1));const q=st.qs[st.cur];
+ if(!q){$('qa').textContent='سوالی ثبت نشده است.';return}
+ const n=st.qs.length,done=st.qs.filter(has).length;
+ $('pg').textContent='سوال '+N(st.cur+1)+' از '+N(n);$('an').textContent=N(done)+' سوال پاسخ داده شده';
+ $('pb').style.width=(done/n*100)+'%';
+ $('nv').innerHTML=st.qs.map((x,k)=>'<button class="chip'+(has(x)?' a':'')+(k==st.cur?' c':'')+'" onclick="show('+k+')">'+N(k+1)+'</button>').join('');
+ let h='<div class="qn">سوال '+N(st.cur+1)+'</div><div class="qt">'+E(q.q)+'</div>';
+ if(q.kind=='mc')h+=((st.perm&&st.perm[q.id])||q.opts.map((_,i)=>i)).map((oi,k)=>'<button class="opt'+(st.ans[q.id]===oi?' s':'')+'" onclick="pick('+q.id+','+oi+')"><b>'+N(k+1)+'</b><span>'+E(q.opts[oi])+'</span></button>').join('');
+ else h+='<textarea rows="7" placeholder="پاسخ خود را بنویسید..." oninput="typed('+q.id+',this.value)">'+E(st.ans[q.id]||'')+'</textarea>';
+ $('qa').innerHTML=h;
+ const a=$('nv').querySelector('.c');if(a)a.scrollIntoView({inline:'center',block:'nearest'});
+ persist();
+}
+function pick(id,k){st.ans[id]=k;persist();show(st.cur)}
+function typed(id,v){st.ans[id]=v;persist();const q=st.qs.findIndex(x=>x.id==id);const c=$('nv').children[q];if(c)c.className='chip'+(v?' a':'')+(q==st.cur?' c':'')}
+async function mkcode(){
+ const pay=JSON.stringify({e:X.eid,nid:st.nid,nm:st.name,a:st.ans,v:st.viol,l:st.log,s:st.start,f:now()});
+ const ak=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},ak,new TextEncoder().encode(pay));
+ const pub=await crypto.subtle.importKey('spki',unb(X.pub),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+ const wk=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,await crypto.subtle.exportKey('raw',ak));
+ return 'R1.'+b64(wk)+'.'+b64(iv)+'.'+b64(ct);
+}
+async function finish(auto){
+ if(st.done)return;
+ const left_=st.qs.length-st.qs.filter(has).length;
+ if(!auto&&!confirm(left_?left_+' سوال بی‌پاسخ مانده است. آزمون را پایان می‌دهید؟':'آزمون را پایان می‌دهید؟ بعد از پایان امکان تغییر نیست.'))return;
+ st.done=true;clearInterval(tmr);
+ st.code=await mkcode();persist();doneV();
+}
+function doneV(){view('done');$('code').value=st.code}
+async function cp(){$('code').select();try{await navigator.clipboard.writeText(st.code)}catch(e){document.execCommand('copy')}alert('کد کپی شد؛ آن را برای مدیر بفرستید.')}
+async function share(){try{await navigator.share({text:st.code})}catch(e){cp()}}
+
+let wp=null;
+function showWarn(){if(!wp||!st||st.done||$('v-exam').hidden)return;$('wm').textContent=wp;wp=null;$('warn').hidden=false}
+function ev(k,t){
+ if(!st||st.done)return;const n=now();
+ if(k=='h'||k=='b'){if(n-last<1500)return;last=n}
+ st.log.push([n,t]);if(k!='r')st.viol++;persist();
+ if(k=='h'||k=='b')wp='خروج از صفحه آزمون ثبت شد و برای مدیر گزارش می‌شود (دفعه '+N(st.viol)+'). لطفاً تا پایان آزمون در همین صفحه بمانید.';
+ if(k=='c'){wp='کپی و چسباندن در آزمون ممنوع است و برای مدیر ثبت شد.';showWarn()}
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ev('h','خروج از صفحه آزمون');else{ev('r','بازگشت به صفحه');showWarn()}});
+addEventListener('blur',()=>{if(!document.hidden)ev('b','خروج از پنجره آزمون')});
+addEventListener('focus',showWarn);
+['copy','paste','cut','contextmenu'].forEach(k=>document.addEventListener(k,e=>{if(st&&!st.done&&!$('v-exam').hidden){e.preventDefault();ev('c','تلاش برای '+k)}}));
+</script></body></html>
